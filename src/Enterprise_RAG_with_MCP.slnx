@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Agents.Domain/Agents.Domain.csproj" />
+  <Project Path="Knowledge.Domain.Models/Knowledge.Domain.Models.csproj" />
+  <Project Path="Knowledge_MCP_Server/Knowledge_MCP_Server.csproj" />
+  <Project Path="RAG_API/RAG_API.csproj" />
+</Solution>

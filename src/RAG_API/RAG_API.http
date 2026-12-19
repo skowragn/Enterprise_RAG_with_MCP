@@ -1,0 +1,12 @@
+@RAG_API_HostAddress = http://localhost:5237
+
+### Is the API configured?
+GET {{RAG_API_HostAddress}}/api/health
+
+### Ask our first agent
+POST {{RAG_API_HostAddress}}/api/chat
+Content-Type: application/json
+
+{
+  "message": "In two sentences, what is Retrieval-Augmented Generation?"
+}
