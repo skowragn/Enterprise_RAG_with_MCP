@@ -23,7 +23,7 @@ public sealed partial class SearchIndexes
             IndexingParametersConfiguration = new IndexingParametersConfiguration
             {
                 IndexedFileNameExtensions = string.Join(",", SupportedExtensions),
-                DataToExtract = BlobIndexerDataToExtract.ContentAndMetadata,
+                DataToExtract = BlobIndexerDataToExtract.ContentAndMetadata, // indexer reads automatically all Azure Storage Blob metadata
                 FailOnUnsupportedContentType = false,
                 FailOnUnprocessableDocument = false,
             },

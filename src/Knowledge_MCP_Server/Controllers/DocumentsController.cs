@@ -7,11 +7,11 @@ namespace Knowledge_MCP_Server.Controllers;
 
 [ApiController]
 [Route("api/documents")]
-public sealed class DocumentsController(KnowledgeBaseService knowledgeBase, BlobStore blobs) : ControllerBase
+public sealed class DocumentsController(KnowledgeBaseService knowledgeBase, BlobStore blobs, UserContext userContext) : ControllerBase
 {
     /// <summary>Every document in Blob Storage, with its indexing status.</summary>
     [HttpGet]
-    public Task<IReadOnlyList<DocumentInfo>> List(CancellationToken ct) => knowledgeBase.ListAsync(ct);
+    public Task<IReadOnlyList<DocumentInfo>> List(CancellationToken ct) => knowledgeBase.ListAsync(userContext.UserId, ct);
 
     /// <summary>Uploads files to Blob Storage. The indexer does the rest.</summary>
     [HttpPost]
@@ -19,7 +19,7 @@ public sealed class DocumentsController(KnowledgeBaseService knowledgeBase, Blob
     {
         var results = new List<UploadResult>();
         foreach (var file in files)
-            results.Add(await knowledgeBase.UploadAsync(file, ct));
+            results.Add(await knowledgeBase.UploadAsync(file, userContext.UserId, ct));
         return results;
     }
 

@@ -30,6 +30,11 @@ public sealed partial class SearchIndexes
             new SimpleField("fileSizeBytes", SearchFieldDataType.Int64),
             new SimpleField("uploadedAt", SearchFieldDataType.DateTimeOffset) { IsSortable = true },
             new SimpleField("isImage", SearchFieldDataType.Boolean) { IsFilterable = true },
+           
+            //Security filter fields: the owner and the groups that can access this document.
+            new SimpleField("ownerId", SearchFieldDataType.String) { IsFilterable = true },
+            new SearchField("groupIds", SearchFieldDataType.Collection(SearchFieldDataType.String)) { IsFilterable = true }
+
         },
 
         VectorSearch = new VectorSearch

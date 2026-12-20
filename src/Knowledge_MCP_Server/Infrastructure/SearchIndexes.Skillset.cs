@@ -45,6 +45,9 @@ public sealed partial class SearchIndexes
                     new InputFieldMappingEntry("fileName") { Source = "/document/metadata_storage_name" },
                     new InputFieldMappingEntry("fileSizeBytes") { Source = "/document/metadata_storage_size" },
                     new InputFieldMappingEntry("uploadedAt") { Source = "/document/metadata_storage_last_modified" },
+
+                    // Maps the owner from the blob's metadata to every chunk in the index.
+                    new InputFieldMappingEntry("ownerId") { Source = "/document/ownerId" }
                 ]),
             ])
             {

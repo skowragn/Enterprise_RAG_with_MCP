@@ -6,7 +6,7 @@ namespace Knowledge_MCP_Server.Controllers;
 
 [ApiController]
 [Route("api/images")]
-public sealed class ImageController(ImageKnowledge images, BlobStore blobs) : ControllerBase
+public sealed class ImageController(ImageKnowledge images, BlobStore blobs, UserContext userContext) : ControllerBase
 {
     private const long MaxBytes = 4 * 1024 * 1024;
 
@@ -22,7 +22,7 @@ public sealed class ImageController(ImageKnowledge images, BlobStore blobs) : Co
 
         using var memory = new MemoryStream();
         await file.CopyToAsync(memory, ct);
-        return Ok(await images.IndexAsync(fileName, memory.ToArray(), file.ContentType, ct));
+        return Ok(await images.IndexAsync(fileName, memory.ToArray(), file.ContentType, userContext.UserId,ct));
     }
 
     /// <summary>Returns an image from Blob Storage, so a client can show it.</summary>

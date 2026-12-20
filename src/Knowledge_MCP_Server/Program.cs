@@ -23,7 +23,8 @@ builder.Services.AddSingleton<FoundryClients>();
 builder.Services.AddSingleton<BlobStore>();
 builder.Services.AddSingleton<SearchIndexes>();
 builder.Services.AddSingleton<KnowledgeSearch>();
-builder.Services.AddHostedService<SearchInitializer>(); 
+builder.Services.AddHostedService<SearchInitializer>();
+builder.Services.AddScoped<UserContext>();
 
 // Services and MCP Tools
 builder.Services.AddHttpContextAccessor();

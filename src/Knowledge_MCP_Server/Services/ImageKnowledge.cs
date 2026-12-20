@@ -19,7 +19,7 @@ public sealed class ImageKnowledge(FoundryClients clients, BlobStore blobs, Sear
         Plain text only, no Markdown.
         """;
 
-    public async Task<ImageResult> IndexAsync(string fileName, byte[] bytes, string contentType, CancellationToken ct)
+    public async Task<ImageResult> IndexAsync(string fileName, byte[] bytes, string contentType, string? ownerId, CancellationToken ct)
     {
         // 1. The original file goes to Blob Storage, next to the documents.
         await blobs.UploadAsync(fileName, new MemoryStream(bytes), contentType, ct);
@@ -39,6 +39,8 @@ public sealed class ImageKnowledge(FoundryClients clients, BlobStore blobs, Sear
             ["fileSizeBytes"] = (long)bytes.Length,
             ["uploadedAt"] = DateTimeOffset.UtcNow,
             ["isImage"] = true,
+            ["ownerId"] = ownerId ?? "public", // null, if docuemnt is available only for the document's owner
+            ["groupIds"] = Array.Empty<string>()
         };
         await indexes.Knowledge.MergeOrUploadDocumentsAsync([chunk], cancellationToken: ct);
         return new ImageResult(fileName, caption);

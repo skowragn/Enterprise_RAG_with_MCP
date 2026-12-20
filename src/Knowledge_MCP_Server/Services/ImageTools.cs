@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel;
+using Agents.Domain.Infrastructure;
 using Knowledge.Domain.Models;
 using Knowledge_MCP_Server.Infrastructure;
 using ModelContextProtocol.Server;
 using OpenAI.Images;
-using Agents.Domain.Infrastructure;
 
 namespace Knowledge_MCP_Server.Services;
 
@@ -19,7 +19,7 @@ public sealed class ImageTools(
     ImageKnowledge images,
     KnowledgeSearch search,
     BlobStore blobs,
-    IHttpContextAccessor httpContext)
+    UserContext userContext)
 {
     private const double MinRerankerScore = 1.0;
 
@@ -29,15 +29,12 @@ public sealed class ImageTools(
         [Description("A detailed English description: subject, style, colors, composition.")] string prompt,
         CancellationToken ct = default)
     {
-        // Pobieramy ID użytkownika z tokenu JWT (przyda się, gdy dodasz pole ownerId do indeksu)
-        var userId = httpContext.HttpContext?.User.FindFirst("oid")?.Value;
-
         var options = new ImageGenerationOptions { Size = GeneratedImageSize.W1024xH1024 };
         GeneratedImage image = await clients.ImageClient.GenerateImageAsync(prompt, options, ct);
 
-        // Zapisujemy w Blob Storage i indeksujemy w Azure AI Search
+        // Write in the Blob Storage and indexing in Azure AI Search
         var fileName = $"generated-{Guid.NewGuid():N}.png";
-        await images.IndexAsync(fileName, image.ImageBytes.ToArray(), "image/png", ct);
+        await images.IndexAsync(fileName, image.ImageBytes.ToArray(), "image/png", userContext.UserId, ct);
 
         return $"/api/images/{fileName}";
     }
@@ -48,10 +45,11 @@ public sealed class ImageTools(
         [Description("The search query describing the image to find.")] string question,
         CancellationToken ct = default)
     {
-        // Miejsce na Security Trimming (filtrowanie po grupach/ID użytkownika z tokenu JWT)
-        var filter = BuildSecurityFilter();
+        // Security Trimming -> UserContext (filter via groups and user ID from token JWT)
+        var securityFilter = userContext.BuildSecurityFilter(onlyImages: true);
+        var hits = await search.SearchAsync(question, RetrievalMode.Semantic, 1, ct, filter: securityFilter);
 
-        var hits = await search.SearchAsync(question, RetrievalMode.Semantic, 1, ct, filter: filter);
+
         var hit = hits.FirstOrDefault(h => h.RerankerScore >= MinRerankerScore);
         if (hit is null) return null;
 
@@ -66,9 +64,4 @@ public sealed class ImageTools(
             blob.ContentType);
     }
 
-    private string BuildSecurityFilter()
-    {
-        // Na razie filtruje tylko po obrazach; docelowo dokleisz tu np. uprawnienia z httpContext.HttpContext?.User
-        return "isImage eq true";
-    }
 }
