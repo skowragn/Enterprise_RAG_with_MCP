@@ -2,7 +2,7 @@
 
 A reference implementation of an **Enterprise Retrieval-Augmented Generation (RAG) platform** built with **.NET 10**, **Microsoft Agent Framework**, **Model Context Protocol (MCP)**, and **Microsoft Azure** (Azure AI Search, Azure Blob Storage, Microsoft Foundry, and Microsoft Entra ID).
 
-> **Architectural Companion:** This repository serves as the practical implementation reference for the broader cloud-native system design documented in [Agentic_RAG_System](https://github.com).
+> **Architectural Companion:** This repository serves as the practical implementation reference for the broader cloud-native system design documented in [Agentic_RAG_System](https://github.com/skowragn/Agentic_RAG_System).
 
 ---
 
