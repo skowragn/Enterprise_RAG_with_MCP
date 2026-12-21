@@ -101,8 +101,10 @@ public sealed class AskController(AnswerService answers, RagAgents agents, Image
 
         await Sse.SendAsync(Response, "status", "Looking at the image…", ct);
         await Sse.SendAsync(Response, "citations", new[] { new Citation(1, image.FileName, image.Caption) }, ct);
+        
         await foreach (var text in images.AnswerAsync(question, image, ct))
             await Sse.SendAsync(Response, "token", text, ct);
+        
         await Sse.SendAsync(Response, "done", "", ct);
     }
 

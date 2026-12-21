@@ -15,7 +15,7 @@ public sealed class ImageAnswers(McpClientFactory mcpFactory, FoundryClients cli
     private const string Instructions = """
         You answer questions about an image from the company's image library.
         Look at the image, and answer only from what you can see, including the text and the numbers.
-        Cite the image as. If the image does not answer the question, say so.
+        Cite the image as. If the image does not answer the question, say so [1].
         """;
 
     public async Task<FoundImage?> FindAsync(string question, CancellationToken ct)

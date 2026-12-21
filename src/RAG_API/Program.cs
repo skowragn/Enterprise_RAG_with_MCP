@@ -30,6 +30,17 @@ builder.Services.AddSingleton<Sse>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+builder.Services.AddHttpClient("McpTransport", client =>
+{
+    var baseUrl = builder.Configuration["McpServer:BaseUrl"] ?? "https://localhost:7086";
+    client.BaseAddress = new Uri(baseUrl);
+})
+.AddStandardResilienceHandler(options =>
+{
+    options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(30);
+    options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(90);
+    options.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(60);
+});
 
 builder.Services.AddCors(options =>
 {
