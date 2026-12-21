@@ -36,8 +36,8 @@ public sealed class ImagesController(ImageAgent imageAgent, IHttpClientFactory h
             client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", auth.ToString());
 
         // Classic REST API call to Knowledge_MCP_Server to get the image from Blob Storage, not MCP protocol.
-        var response = await client.GetAsync($"{baseUrl}/api/images/{Uri.EscapeDataString(fileName)}", ct);
-        if (!response.IsSuccessStatusCode) return StatusCode((int)response.StatusCode);
+        var response = await client.GetAsync($"{baseUrl}/api/images/{Uri.EscapeDataString(fileName)}", HttpCompletionOption.ResponseHeadersRead, ct);
+        // Adding HttpCompletionOption.ResponseHeadersRead -> BFF (RAG_API) strat streaming image to browser just after HTTP header reciving, doesn't wait for the whole file dowloading. 
 
         var stream = await response.Content.ReadAsStreamAsync(ct);
         var contentType = response.Content.Headers.ContentType?.ToString() ?? "application/octet-stream";
