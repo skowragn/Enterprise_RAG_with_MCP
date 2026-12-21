@@ -6,7 +6,7 @@ public sealed class McpClientFactory(IHttpContextAccessor httpContextAccessor, I
 {
     public async Task<McpClient> CreateForCurrentUserAsync(CancellationToken ct = default)
     {
-        var endpoint = configuration["McpServer:Endpoint"] ?? "https://localhost:7001/mcp";
+        var endpoint = configuration["McpServer:Endpoint"] ?? "https://localhost:7086/mcp";
         var authHeader = httpContextAccessor.HttpContext?.Request.Headers.Authorization.ToString();
 
         var headers = new Dictionary<string, string>();

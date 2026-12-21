@@ -14,7 +14,7 @@ public sealed class BlobStore
     {
         var storage = options.Value;
         if (!storage.IsConfigured)
-            throw new InvalidOperationException("Set AzureStorage:ConnectionString (user secrets).");
+         throw new InvalidOperationException("Set AzureStorage:ConnectionString (user secrets).");
 
         _documents = new BlobServiceClient(storage.ConnectionString).GetBlobContainerClient(storage.DocumentsContainer);
     }

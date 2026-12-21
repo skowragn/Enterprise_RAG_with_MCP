@@ -21,7 +21,7 @@ public sealed class SearchController(McpClientFactory mcpFactory) : ControllerBa
         await using var mcpClient = await mcpFactory.CreateForCurrentUserAsync(ct);
 
         var result = await mcpClient.CallToolAsync(
-            "SearchKnowledge",
+            "SearchKnowledge", // MCP tool name
             new Dictionary<string, object?>
             {
                 ["question"] = q,

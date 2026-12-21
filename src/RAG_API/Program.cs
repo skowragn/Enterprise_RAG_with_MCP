@@ -1,9 +1,10 @@
-using RAG_API.Infrastructure;
-using RAG_API.Agents;
-using RAG_API.Services;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Agents.Domain.Options;
 using Agents.Domain.Infrastructure;
+using Agents.Domain.Options;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using RAG_API.Agents;
+using RAG_API.Infrastructure;
+using RAG_API.Services;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,6 +44,12 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("RAG_API")
+               .WithTheme(ScalarTheme.Purple)
+               .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+    });
 }
 
 app.UseHttpsRedirection();
@@ -54,3 +61,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Scalar: https://localhost:7079/scalar

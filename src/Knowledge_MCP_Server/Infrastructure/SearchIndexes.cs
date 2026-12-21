@@ -28,8 +28,8 @@ public sealed partial class SearchIndexes
         _foundry = foundry.Value;
         _storage = storage.Value;
         _rag = rag.Value;
-        if (!_search.IsConfigured)
-            throw new InvalidOperationException("Set AzureAISearch:Endpoint and AzureAISearch:ApiKey (user secrets).");
+       if (!_search.IsConfigured)
+           throw new InvalidOperationException("Set AzureAISearch:Endpoint and AzureAISearch:ApiKey (user secrets).");
 
         var credential = new AzureKeyCredential(_search.ApiKey);
         _indexClient = new SearchIndexClient(new Uri(_search.Endpoint), credential);
