@@ -21,8 +21,7 @@ public sealed class KnowledgeSearch
 
     public async Task<IReadOnlyList<SearchHit>> SearchAsync(string query, RetrievalMode mode, int top, CancellationToken ct, string? filter = null)
     {
-        var options = new SearchOptions { Size = top, Select = { "fileName", "content" } };
-        options.Filter = filter;
+        var options = new SearchOptions { Size = top, Select = { "fileName", "content" }, Filter = filter };
 
         // Vector and hybrid: the vectorizer in the index embeds the question for us.
         if (mode != RetrievalMode.Keyword)
