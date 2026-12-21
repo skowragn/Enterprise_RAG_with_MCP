@@ -15,6 +15,7 @@ public sealed class ImagesController(ImageAgent imageAgent, IHttpClientFactory h
         if (string.IsNullOrWhiteSpace(request.Prompt) || request.Prompt.Length > 1000)
             return BadRequest("Write a prompt of up to 1000 characters.");
 
+        // ImagesController + ImageAgent: Agentic Tool Calling where LLM decides about GenerateImage Tool (from MCP server) calling
         var (agent, mcpConnection) = await imageAgent.CreateAgentAsync(ct);
         await using (mcpConnection)
         {
@@ -34,6 +35,7 @@ public sealed class ImagesController(ImageAgent imageAgent, IHttpClientFactory h
         if (Request.Headers.TryGetValue("Authorization", out var auth))
             client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", auth.ToString());
 
+        // Classic REST API call to Knowledge_MCP_Server to get the image from Blob Storage, not MCP protocol.
         var response = await client.GetAsync($"{baseUrl}/api/images/{Uri.EscapeDataString(fileName)}", ct);
         if (!response.IsSuccessStatusCode) return StatusCode((int)response.StatusCode);
 

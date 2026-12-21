@@ -11,14 +11,18 @@ namespace Knowledge_MCP_Server.Services;
 public sealed class KnowledgeTools(KnowledgeSearch search, UserContext userContext)
 {
     [McpServerTool(Name = "SearchKnowledge")]
-    [Description("Searches the company knowledge base using semantic retrieval and returns matching document chunks.")]
+    [Description("Searches the company knowledge base using semantic retrieval as default and returns matching document chunks.")]
 
     public async Task<IReadOnlyList<SearchHit>> SearchKnowledgeAsync(
             [Description("The standalone search query.")] string question,
             [Description("Maximum number of chunks to return.")] int top = 5,
+            [Description("Search Mode: keyword, vector, hybrid or semantic.")] string mode = "sematic",
             CancellationToken ct = default)
     {
        var securityFilter = userContext.BuildSecurityFilter(onlyImages: false);
-       return await search.SearchAsync(question, RetrievalMode.Semantic, top, ct, filter: securityFilter);
+       
+        var retrievalMode = Enum.TryParse<RetrievalMode>(mode, ignoreCase: true, out var parsedMode) ? parsedMode : RetrievalMode.Semantic;
+       
+       return await search.SearchAsync(question, retrievalMode, top, ct, filter: securityFilter);
     }
 }

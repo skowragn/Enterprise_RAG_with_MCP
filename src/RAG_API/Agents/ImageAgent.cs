@@ -21,7 +21,7 @@ public sealed class ImageAgent(FoundryClients clients, McpClientFactory mcpFacto
         var mcpClient = await mcpFactory.CreateForCurrentUserAsync(ct);
         var mcpTools = await mcpClient.ListToolsAsync(cancellationToken: ct);
 
-        // Wybieramy narzędzie GenerateImage wystawione przez Knowledge_MCP_Server
+        // Select the GenerateImage tool from Knowledge_MCP_Server
         var generateTool = mcpTools.First(t => t.Name == "GenerateImage");
 
         var agent = clients.ChatClient.AsAIAgent(

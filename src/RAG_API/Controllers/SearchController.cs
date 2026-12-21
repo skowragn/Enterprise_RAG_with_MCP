@@ -18,14 +18,17 @@ public sealed class SearchController(McpClientFactory mcpFactory) : ControllerBa
         if (!Enum.TryParse<RetrievalMode>(mode, ignoreCase: true, out _))
             return BadRequest("Mode must be keyword, vector, hybrid or semantic.");
 
+       
         await using var mcpClient = await mcpFactory.CreateForCurrentUserAsync(ct);
 
+        // direct low latency MCP call to the Knowledge_MCP_Server SearchKnowledge tool (CallToolAsync) without LLM
         var result = await mcpClient.CallToolAsync(
             "SearchKnowledge", // MCP tool name
             new Dictionary<string, object?>
             {
                 ["question"] = q,
-                ["top"] = top
+                ["top"] = top,
+                ["mode"] = mode
             },
             cancellationToken: ct);
 
