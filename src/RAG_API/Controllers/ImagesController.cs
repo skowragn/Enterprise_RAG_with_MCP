@@ -26,14 +26,15 @@ public sealed class ImagesController(ImageAgent imageAgent, IHttpClientFactory h
    [HttpGet("{fileName}")]
     public async Task<IActionResult> Get(string fileName, CancellationToken ct)
     {
-        var mcpBaseUrl = config["McpServer:BaseUrl"] ?? "https://localhost:7001";
+        var baseUrl = config["McpServer:BaseUrl"] ?? "https://localhost:7086"; 
+        // Traditional API from Knowledge MCP Server, not the MCP protocol endpoint. It is used to download images from Blob Storage.
         var client = httpClientFactory.CreateClient();
 
-        // Przekazujemy token użytkownika, jeśli endpoint w MCP będzie zabezpieczony
+        // Forward the user's JWT token for downstream authentication and authorization.
         if (Request.Headers.TryGetValue("Authorization", out var auth))
             client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", auth.ToString());
 
-        var response = await client.GetAsync($"{mcpBaseUrl}/api/images/{Uri.EscapeDataString(fileName)}", ct);
+        var response = await client.GetAsync($"{baseUrl}/api/images/{Uri.EscapeDataString(fileName)}", ct);
         if (!response.IsSuccessStatusCode) return StatusCode((int)response.StatusCode);
 
         var stream = await response.Content.ReadAsStreamAsync(ct);
