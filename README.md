@@ -14,63 +14,8 @@ Instead of tightly coupling data retrieval to a single chat backend, the platfor
 * **Zero-Trust Security Boundary:** The LLM never receives user or group identifiers as tool arguments (eliminating Prompt Injection risks for data access). Instead, JWT identity claims (`oid`, `groups`) are validated inside the MCP Server and enforced via hard OData security filters in Azure AI Search.
 * **Horizontal Scalability:** `Knowledge_MCP_Server` runs with stateless HTTP transport (`Stateless = true`), allowing effortless horizontal scaling behind load balancers without sticky sessions.
 
-```mermaid
-flowchart LR
-    subgraph Clients["Clients & Identity"]
-        direction TB
-        UI["Angular Web UI<br/>(SSE Streaming & Upload)"]
-        ExtMCP["External MCP Clients<br/>(VS Code, Claude Desktop)"]
-        Entra["Microsoft Entra ID<br/>(OAuth 2.1 / JWT Claims: oid, groups)"]
-    end
+<img width="1015" height="509" alt="image" src="https://github.com/user-attachments/assets/3712b05e-8cbc-48e0-97ef-dbf99e3cd69a" />
 
-    subgraph BFF["RAG_API (.NET 10 BFF & Orchestration)"]
-        direction TB
-        SSE["SSE Streaming Controllers<br/>(Ask, Chat, Image)"]
-        Agents["Orchestration Agents<br/>(Rewriter, Grounded, ImageAgent)"]
-        MCPClient["McpClientFactory<br/>(JWT Forwarding)"]
-    end
-
-    subgraph MCPServer["Knowledge_MCP_Server (Stateless HTTP)"]
-        direction TB
-        UserCtx["UserContext<br/>(JWT Validation & OData Filter Builder)"]
-        Tools["MCP Tools Registry<br/>(SearchKnowledge, FindImage, GenerateImage)"]
-        IngestCtrl["REST Ingestion Controllers<br/>(Documents & Images)"]
-    end
-
-    subgraph Azure["Azure Cloud Data & AI"]
-        direction TB
-        AISearch[("Azure AI Search<br/>(Hybrid + Semantic + OData ACL)")]
-        Blob[("Azure Blob Storage<br/>(Private Containers + ownerId Metadata)")]
-        Indexer["Search Indexer & Skillset<br/>(Split, Embed, IndexProjections)"]
-        Foundry["Microsoft Foundry<br/>(Chat, Vision & Embedding Models)"]
-    end
-
-    %% Authentication Flows
-    UI -.->|"1. Auth (OIDC)"| Entra
-    ExtMCP -.->|"Auth (OIDC)"| Entra
-
-    %% Client to Backend / MCP
-    UI -->|"2. HTTPS + SSE + Bearer JWT"| SSE
-    ExtMCP -->|"MCP (JSON-RPC) + Bearer JWT"| Tools
-
-    %% BFF Internal & Outbound
-    SSE --> Agents
-    Agents --> MCPClient
-    Agents -->|"Chat & Vision Streaming"| Foundry
-    MCPClient -->|"3. MCP (HTTP Stateless) + Forwarded JWT"| Tools
-
-    %% MCP Server Security & Data Access
-    Tools --> UserCtx
-    UserCtx -->|"4. Hybrid Search + Hard OData Filter<br/>(ownerId / groupIds)"| AISearch
-    Tools -->|"Read/Write Blobs"| Blob
-    IngestCtrl -->|"Upload + ownerId Metadata"| Blob
-    IngestCtrl -->|"Caption & Embed Images"| Foundry
-
-    %% Async Indexing Pipeline
-    Blob -->|"5. Content & Metadata"| Indexer
-    Indexer -->|"Embeddings"| Foundry
-    Indexer -->|"Upsert Chunks + ACLs"| AISearch
-```
 
 ---
 
