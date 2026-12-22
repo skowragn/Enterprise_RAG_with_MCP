@@ -16,7 +16,7 @@ public sealed class KnowledgeTools(KnowledgeSearch search, UserContext userConte
     public async Task<IReadOnlyList<SearchHit>> SearchKnowledgeAsync(
             [Description("The standalone search query.")] string question,
             [Description("Maximum number of chunks to return.")] int top = 5,
-            [Description("Search Mode: keyword, vector, hybrid or semantic.")] string mode = "sematic",
+            [Description("Search Mode: keyword, vector, hybrid or semantic.")] string mode = "semantic",
             CancellationToken ct = default)
     {
        var securityFilter = userContext.BuildSecurityFilter(onlyImages: false);
