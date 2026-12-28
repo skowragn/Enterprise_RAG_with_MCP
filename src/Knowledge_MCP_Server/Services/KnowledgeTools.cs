@@ -8,7 +8,7 @@ namespace Knowledge_MCP_Server.Services;
 [McpServerToolType]
 
 //<summary> Added UserContext as Security Trimming in MCP tool.</summary>
-public sealed class KnowledgeTools(KnowledgeSearch search, UserContext userContext)
+public sealed class KnowledgeTools(SearchKnowledge search, UserContext userContext)
 {
     [McpServerTool(Name = "SearchKnowledge")]
     [Description("Searches the company knowledge base using semantic retrieval as default and returns matching document chunks.")]

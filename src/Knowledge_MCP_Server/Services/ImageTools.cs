@@ -17,7 +17,7 @@ public sealed record ImageSearchToolResult(
 public sealed class ImageTools(
     FoundryClients clients,
     ImageKnowledge images,
-    KnowledgeSearch search,
+    SearchKnowledge search,
     BlobStore blobs,
     UserContext userContext)
 {

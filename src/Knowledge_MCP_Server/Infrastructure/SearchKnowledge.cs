@@ -9,11 +9,11 @@ using Knowledge_MCP_Server.Options;
 namespace Knowledge_MCP_Server.Infrastructure;
 
 /// <summary>Searches the knowledge index: keyword, vector, hybrid, and hybrid with the semantic ranker.</summary>
-public sealed class KnowledgeSearch
+public sealed class SearchKnowledge
 {
     private readonly SearchClient _client;
 
-    public KnowledgeSearch(IOptions<SearchServiceOptions> options)
+    public SearchKnowledge(IOptions<SearchServiceOptions> options)
     {
         var search = options.Value;
         _client = new SearchClient(new Uri(search.Endpoint), search.KnowledgeIndexName, new AzureKeyCredential(search.ApiKey));

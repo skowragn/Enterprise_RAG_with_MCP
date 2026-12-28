@@ -23,7 +23,7 @@ builder.Services.Configure<StorageOptions>(builder.Configuration.GetSection(Stor
 builder.Services.AddSingleton<FoundryClients>();
 builder.Services.AddSingleton<BlobStore>();
 builder.Services.AddSingleton<SearchIndexes>();
-builder.Services.AddSingleton<KnowledgeSearch>();
+builder.Services.AddSingleton<SearchKnowledge>();
 builder.Services.AddHostedService<SearchInitializer>();
 builder.Services.AddScoped<UserContext>();
 

@@ -26,7 +26,7 @@ public sealed class UserContext(IHttpContextAccessor httpContextAccessor)
 
         if (string.IsNullOrWhiteSpace(UserId))
         {
-            // If no logined user =  no access to doceumntents
+            // If no logined user =  no access to documents, but the indexer can still run (it has its own identity).
             conditions.Add("ownerId eq '__unauthorized__'");
         }
         else if (GroupIds.Count > 0)
