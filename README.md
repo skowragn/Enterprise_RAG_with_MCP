@@ -14,8 +14,14 @@ Instead of tightly coupling data retrieval to a single chat backend, the platfor
 * **Zero-Trust Security Boundary:** The LLM never receives user or group identifiers as tool arguments (eliminating Prompt Injection risks for data access). Instead, JWT identity claims (`oid`, `groups`) are validated inside the MCP Server and enforced via hard OData security filters in Azure AI Search.
 * **Horizontal Scalability:** `Knowledge_MCP_Server` runs with stateless HTTP transport (`Stateless = true`), allowing effortless horizontal scaling behind load balancers without sticky sessions.
 
-<img width="1015" height="509" alt="image" src="https://github.com/user-attachments/assets/3712b05e-8cbc-48e0-97ef-dbf99e3cd69a" />
+<img width="1105" height="574" alt="image" src="https://github.com/user-attachments/assets/f6da40f3-39e4-43f1-9926-9d6ffa13e5b7" />
+*Figure 1. Context & Platform*
 
+*Figure 2. Containers & Modules*
+
+<img width="662" height="540" alt="image" src="https://github.com/user-attachments/assets/8d5a904b-f7f8-4090-a64a-afb23f04489d" />
+
+*Figure 3. Sequence & Guardrails*
 
 ---
 
