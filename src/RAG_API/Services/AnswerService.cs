@@ -42,7 +42,8 @@ public sealed class AnswerService(McpClientFactory mcpFactory, RagAgents agents)
             new Dictionary<string, object?>
             {
                 ["question"] = question,
-                ["top"] = TopChunks
+                ["top"] = TopChunks,
+                ["mode"] = "semantic"
             },
             cancellationToken: ct);
 
