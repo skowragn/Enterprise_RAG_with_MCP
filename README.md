@@ -15,11 +15,15 @@ Instead of tightly coupling data retrieval to a single chat backend, the platfor
 * **Horizontal Scalability:** `Knowledge_MCP_Server` runs with stateless HTTP transport (`Stateless = true`), allowing effortless horizontal scaling behind load balancers without sticky sessions.
 
 <img width="1105" height="574" alt="image" src="https://github.com/user-attachments/assets/f6da40f3-39e4-43f1-9926-9d6ffa13e5b7" />
+
 *Figure 1. Context & Platform*
+
 
 *Figure 2. Containers & Modules*
 
-<img width="662" height="540" alt="image" src="https://github.com/user-attachments/assets/8d5a904b-f7f8-4090-a64a-afb23f04489d" />
+
+<img width="3031" height="2746" alt="picture 3" src="https://github.com/user-attachments/assets/073a1c12-7f86-4466-b49a-015fbb122588" />
+
 
 *Figure 3. Sequence & Guardrails*
 
