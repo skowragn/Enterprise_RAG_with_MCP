@@ -19,10 +19,13 @@ Instead of tightly coupling data retrieval to a single chat backend, the platfor
 *Figure 1. Context & Platform*
 
 
+<img width="2350" height="2539" alt="picture 2" src="https://github.com/user-attachments/assets/f36168b8-05f4-45ed-82b1-d16c18e66c14" />
+
 *Figure 2. Containers & Modules*
 
 
-<img width="3031" height="2746" alt="picture 3" src="https://github.com/user-attachments/assets/073a1c12-7f86-4466-b49a-015fbb122588" />
+<img width="3031" height="2746" alt="picture 3" src="https://github.com/user-attachments/assets/cb7dd755-39f9-4d00-9443-7f2856fc28c8" />
+
 
 
 *Figure 3. Sequence & Guardrails*
